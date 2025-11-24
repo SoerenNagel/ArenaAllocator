@@ -81,11 +81,13 @@ void ArenaPop(Arena *arena, uint64_t size){
 
 void ArenaPopTo(Arena *arena, uint64_t pos){
   if (arena == NULL) {
-    fprintf(stderr, "`NULL` passed to `ArenaPopTo`.");
+    fprintf(stderr, "ERROR: `NULL` passed to `ArenaPopTo`.");
     return;
   }
   if (pos <= arena->position) {
     arena->position = pos;
+  }else {
+    fprintf(stderr, "ERROR: `pos` needs to be smller then Arena position.");
   }
 }
 
